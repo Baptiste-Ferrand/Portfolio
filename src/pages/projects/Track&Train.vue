@@ -1,100 +1,118 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
-import { Github, BicepsFlexed } from 'lucide-vue-next'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { trackAndTrainSections, trackAndTrainLinks } from '@/data/track&train.data'
-import { useScrollReveal } from '@/composables/useScrollReveal'
+import { RouterLink } from 'vue-router'
+import logo from '@/assets/Track&Train-logo.png'
+import ContainerBox from '@/components/ContainerBox.vue'
+import DeliveryChain from '@/components/DeliveryChain.vue'
+import { Button } from '@/components/ui/button'
+import { usePageTitle } from '@/composables/usePageTitle'
+import { projects } from '@/data/projects.data'
+import { trackAndTrain } from '@/data/track&train.data'
 
-const { observe } = useScrollReveal()
+const project = projects.find(({ id }) => id === 'track-and-train')!
+const { description, features, stack, hexagonal, deployment } = trackAndTrain
 
-const refImage = ref<HTMLElement | null>(null)
-const refLinks = ref<HTMLElement | null>(null)
-const refCards = ref<HTMLElement[]>([])
-
-const setCard = (el: HTMLElement | null) => {
-  if (el && !refCards.value.includes(el)) {
-    refCards.value.push(el)
-  }
-}
-
-onMounted(() => {
-  if (refImage.value) observe(refImage.value)
-  if (refLinks.value) observe(refLinks.value)
-  refCards.value.forEach(el => observe(el))
-})
+usePageTitle(project.title)
 </script>
 
 <template>
-  <div class="max-w-3xl mx-auto px-4 py-12 flex flex-col gap-6">
+  <div class="wrap page case-study">
+    <h1>
+      <ContainerBox paint="projet" large>
+        <img :src="logo" :alt="project.title" width="2000" height="360" />
+      </ContainerBox>
+    </h1>
 
-    <div ref="refImage" class="reveal">
-      <img
-        src="@/assets/Track&Train-logo.png"
-        alt="Track&Train"
-        class="w-full object-cover rounded-lg"
-      />
+    <div class="case-study__intro">
+      <p class="lead max-w-[34em]">{{ project.description }}</p>
+      <div class="actions">
+        <Button as-child>
+          <a :href="project.website" target="_blank" rel="noopener">Ouvrir le site</a>
+        </Button>
+        <Button variant="outline" as-child>
+          <a :href="project.repository" target="_blank" rel="noopener">Voir le code</a>
+        </Button>
+      </div>
     </div>
 
-    <div ref="refLinks" class="reveal">
-      <Card>
-        <CardHeader class="border-b border-border py-3">
-          <CardTitle class="text-sm font-semibold">
-            Les liens du projet
-          </CardTitle>
-        </CardHeader>
-        <CardContent class="p-0">
-          <div class="grid grid-cols-2 divide-x divide-border">
+    <section class="split">
+      <h2 class="display case-study__heading">{{ description.title }}</h2>
+      <div class="prose-column">
+        <p v-for="paragraph in description.body" :key="paragraph">{{ paragraph }}</p>
+      </div>
+    </section>
 
-            <a
-              :href="trackAndTrainLinks.github"
-              target="_blank"
-              rel="noopener"
-              class="flex flex-col items-center gap-3 p-6 hover:bg-accent/50 transition-colors"
-            >
-              <span class="text-sm text-muted-foreground">Lien du github</span>
-              <Github class="w-8 h-8 text-foreground" />
-            </a>
+    <section class="split">
+      <h2 class="display case-study__heading">{{ features.title }}</h2>
+      <dl class="features">
+        <div v-for="feature in features.items" :key="feature.name">
+          <dt>{{ feature.name }}</dt>
+          <dd class="text-muted-foreground">{{ feature.text }}</dd>
+        </div>
+      </dl>
+    </section>
 
-            <a
-              :href="trackAndTrainLinks.website"
-              target="_blank"
-              rel="noopener"
-              class="flex flex-col items-center gap-3 p-6 hover:bg-accent/50 transition-colors"
-            >
-              <span class="text-sm text-muted-foreground">Lien du projet</span>
-              <BicepsFlexed class="w-8 h-8 text-foreground" />
-            </a>
+    <section class="split">
+      <h2 class="display case-study__heading">{{ stack.title }}</h2>
+      <div class="prose-column">
+        <p v-for="paragraph in stack.body" :key="paragraph">{{ paragraph }}</p>
+      </div>
+    </section>
 
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+    <section class="split">
+      <h2 class="display case-study__heading">{{ hexagonal.title }}</h2>
+      <div class="prose-column">
+        <p v-for="paragraph in hexagonal.body" :key="paragraph">{{ paragraph }}</p>
+        <Button variant="outline" class="justify-self-start" as-child>
+          <RouterLink to="/concepts/architecture-hexagonale">Manipuler le concept</RouterLink>
+        </Button>
+      </div>
+    </section>
 
-    <div
-      v-for="(section, index) in trackAndTrainSections"
-      :key="index"
-      :ref="(el) => setCard(el as HTMLElement)"
-      :class="['reveal', `reveal-delay-${(index % 5) + 1}`]"
-    >
-      <Card>
-        <CardHeader class="border-b border-border py-3">
-          <CardTitle class="text-sm font-semibold">
-            {{ section.title }}
-          </CardTitle>
-        </CardHeader>
-        <CardContent class="pt-4">
-          <p
-            v-if="section.description"
-            class="text-sm text-muted-foreground leading-relaxed whitespace-pre-line"
-          >
-            {{ section.description }}
-          </p>
-          <p v-else class="text-sm text-muted-foreground italic">
-            Contenu à venir...
-          </p>
-        </CardContent>
-      </Card>
-    </div>
-
+    <section>
+      <div class="split">
+        <h2 class="display case-study__heading">{{ deployment.title }}</h2>
+        <div class="prose-column">
+          <p v-for="paragraph in deployment.body" :key="paragraph">{{ paragraph }}</p>
+        </div>
+      </div>
+      <DeliveryChain />
+    </section>
   </div>
 </template>
+
+<style scoped>
+.case-study {
+  padding-top: 104px;
+}
+
+.case-study__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin: 104px 0 72px;
+}
+
+.case-study__heading {
+  font-size: 1.9rem;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 48px;
+}
+
+.features dt {
+  font-stretch: 108%;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+@media (max-width: 820px) {
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>

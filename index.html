@@ -1,13 +1,40 @@
 <!doctype html>
-<html lang="fr" class="dark">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
+    <title>Baptiste Ferrand – Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio de Baptiste Ferrand : projets, parcours et concepts techniques. Attiré par le DevOps, j'aime automatiser et optimiser les workflows pour livrer des projets robustes, scalables et faciles à maintenir."
+    />
+    <meta name="theme-color" content="#dde8e9" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Baptiste Ferrand – Portfolio" />
+    <meta property="og:description" content="Du code, livré à bon port. Projets, parcours et concepts techniques." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2"
+    />
+    <script>
+      // Même clé que src/composables/useTheme.ts
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.classList.add('dark')
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="app"></div>
+    <noscript>
+      Ce portfolio a besoin de JavaScript pour s'afficher. Vous pouvez aussi me retrouver sur
+      <a href="https://github.com/Baptiste-Ferrand">GitHub</a> et
+      <a href="https://www.linkedin.com/in/baptiste-ferrand/">LinkedIn</a>.
+    </noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
