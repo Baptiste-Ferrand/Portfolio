@@ -89,12 +89,6 @@ usePageTitle(() => (route.params.concept ? concept.value.title : 'Concepts'))
   color: var(--background);
 }
 
-.demo {
-  padding: 48px 52px 44px;
-  background: var(--card);
-  transition: background-color 0.6s;
-}
-
 .article {
   padding-top: 12px;
 }
@@ -112,12 +106,6 @@ usePageTitle(() => (route.params.concept ? concept.value.title : 'Concepts'))
   line-height: 1.2;
 }
 
-@media (max-width: 1080px) {
-  .demo {
-    padding: 36px 28px;
-  }
-}
-
 @media (max-width: 820px) {
   .tabs {
     grid-template-columns: minmax(0, 1fr);
@@ -126,11 +114,6 @@ usePageTitle(() => (route.params.concept ? concept.value.title : 'Concepts'))
   .tab {
     min-height: 56px;
     padding: 0 18px;
-  }
-
-  .demo {
-    margin-inline: -20px;
-    padding: 28px 18px;
   }
 
   .article .split {

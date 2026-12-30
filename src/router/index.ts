@@ -44,6 +44,18 @@ const router = createRouter({
           meta: { door: { label: 'Track&Train', paint: 'projet' } },
         },
         {
+          path: 'projets/serveur-raspberry-pi',
+          name: 'raspberry-server',
+          component: () => import('@/pages/projects/RaspberryServer.vue'),
+          meta: { door: { label: 'Raspberry Pi', paint: 'entreprise' } },
+        },
+        {
+          path: 'projets/wdawt',
+          name: 'wdawt',
+          component: () => import('@/pages/projects/Wdawt.vue'),
+          meta: { door: { label: 'WDAWT', paint: 'projet' } },
+        },
+        {
           path: 'parcours/:etape?',
           name: 'experience',
           component: () => import('@/pages/Experience.vue'),
@@ -65,7 +77,7 @@ const router = createRouter({
     // Adresses de l'ancienne version du site
     { path: '/projects', redirect: '/projets' },
     { path: '/projects/track-and-train', redirect: '/projets/track-and-train' },
-    { path: '/projects/wdwt', redirect: '/projets' },
+    { path: '/projects/wdwt', redirect: '/projets/wdawt' },
     { path: '/information', redirect: '/concepts' },
     { path: '/contact', redirect: { path: '/', hash: '#contact' } },
   ],

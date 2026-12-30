@@ -334,8 +334,24 @@ function drawHullSide(p: Painter, a: Point, b: Point, z: number, rim: number) {
   )
 }
 
-/** Le navire amarré, qui porte les trois projets. `bob` = roulis vertical. */
-export function drawShip(p: Painter, bob: number) {
+export interface Cargo {
+  label: string
+  paint: Paint
+}
+
+/** Emplacements sur le pont, de la proue au château. Au-delà de trois, on empile un second niveau. */
+const HOLDS = [
+  { x: 6.2, width: 3.3 },
+  { x: 9.6, width: 3 },
+  { x: 12.7, width: 3.1 },
+]
+const DECK_LEVEL = WATER_LEVEL + 1
+
+/** Hauteur de la pile au milieu du navire, là où se pose l'étiquette « Projets ». */
+export const cargoTop = (count: number) => DECK_LEVEL + BOX_HEIGHT * (count > HOLDS.length + 1 ? 2 : 1)
+
+/** Le navire amarré, qui porte les projets. `bob` = roulis vertical. */
+export function drawShip(p: Painter, cargo: Cargo[], bob: number) {
   const z = WATER_LEVEL + bob
   const deck = z + 1
   const rim = deck + 0.28
@@ -359,11 +375,14 @@ export function drawShip(p: Painter, bob: number) {
     }
   })
 
-  // Du plus loin au plus proche
-  const y = SHIP_AXIS - 0.6
-  drawContainer(p, { x: 12.7, y, z: deck }, 3.1, PAINTS.chantier, 'WDWT')
-  drawContainer(p, { x: 9.6, y, z: deck }, 3, PAINTS.service, 'Portfolio')
-  drawContainer(p, { x: 6.2, y, z: deck }, 3.3, PAINTS.projet, 'Track&Train')
+  // Niveau par niveau, et du plus loin au plus proche
+  cargo
+    .map((item, index) => ({ ...item, hold: index % HOLDS.length, tier: Math.floor(index / HOLDS.length) }))
+    .sort((a, b) => a.tier - b.tier || b.hold - a.hold)
+    .forEach(({ label, paint, hold, tier }) => {
+      const { x, width } = HOLDS[hold]!
+      drawContainer(p, { x, y: SHIP_AXIS - 0.6, z: deck + tier * BOX_HEIGHT }, width, paint, label)
+    })
 
   drawHullSide(p, bow, frontLeft, z, rim)
   drawHullSide(p, frontLeft, frontRight, z, rim)

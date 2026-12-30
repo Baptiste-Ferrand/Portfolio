@@ -1,5 +1,5 @@
 import type { Point, Quad } from './Painter'
-import type { Crane } from './scenery'
+import type { Cargo, Crane } from './scenery'
 import type { Stage } from '@/types/stage'
 import { Painter } from './Painter'
 import { PAINTS } from './palette'
@@ -11,6 +11,7 @@ import {
   QUAY_LEVEL,
   STACK_Y,
   YEAR,
+  cargoTop,
   createRipples,
   drawBeam,
   drawContainer,
@@ -40,6 +41,8 @@ interface Box {
 
 export interface HarborOptions {
   stages: Stage[]
+  /** Conteneurs du navire. */
+  cargo: Cargo[]
   night: boolean
   reducedMotion: boolean
   /** Étape déposée par le portique à l'ouverture de la page. */
@@ -329,12 +332,12 @@ export class HarborScene {
     this.renderStack()
     drawCraneFront(p, this.crane)
     drawOffice(p)
-    drawShip(p, this.options.reducedMotion ? 0 : Math.sin(this.time * 0.8) * 0.06)
+    drawShip(p, this.options.cargo, this.options.reducedMotion ? 0 : Math.sin(this.time * 0.8) * 0.06)
     drawBeam(p, this.time)
 
     this.options.onFrame?.(
       {
-        projets: p.project(11.3, -5.9, 2.3),
+        projets: p.project(11.3, -5.9, cargoTop(this.options.cargo.length) + 0.62),
         parcours: p.project(8.6, STACK_Y + 0.5, QUAY_LEVEL + 3 * BOX_HEIGHT),
         concepts: p.project(LIGHTHOUSE.x, LIGHTHOUSE.y, LIGHTHOUSE_TOP),
         contact: p.project(-2.8, 2.6, QUAY_LEVEL + 2.2),
