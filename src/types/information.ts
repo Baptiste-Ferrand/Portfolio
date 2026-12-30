@@ -1,10 +1,11 @@
-export interface InformationSection {
+import type { ContentBlock } from './content'
+
+export type ConceptId = 'architecture-hexagonale' | 'watchtower' | 'idempotence'
+
+export interface Concept {
+  id: ConceptId
   title: string
-  description1: string
-  description2?: string  
-  img?: string
-  sources?: Array<{      
-    label: string
-    url: string
-  }>
+  teaser: string
+  sections: Array<{ title: string; blocks: ContentBlock[] }>
+  sources: Array<{ label: string; url: string }>
 }
