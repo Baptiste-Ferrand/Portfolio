@@ -10,7 +10,9 @@ import { useReducedMotion } from '@/composables/useReducedMotion'
 import { useTheme } from '@/composables/useTheme'
 import { stages } from '@/data/experience.data'
 import { profile } from '@/data/profile.data'
+import { projects } from '@/data/projects.data'
 import { HarborScene } from '@/harbor/HarborScene'
+import { PAINTS } from '@/harbor/palette'
 
 /** Étape dont le conteneur est levé par le portique. */
 const selectedId = defineModel<string | null>({ required: true })
@@ -52,6 +54,10 @@ onMounted(() => {
   if (!canvas.value) return
   scene = new HarborScene(canvas.value, {
     stages,
+    cargo: projects.map(({ label, paint, status }) => ({
+      label,
+      paint: PAINTS[status === 'building' ? 'chantier' : paint],
+    })),
     night: isNight.value,
     reducedMotion: reducedMotion.value,
     introStageId: 'track-and-train',

@@ -1,11 +1,19 @@
+import type { StageDomain } from './stage'
+
+export type ProjectCategory = 'fin-d-etudes' | 'personnel'
+
 export interface Project {
-  id: 'track-and-train' | 'portfolio' | 'wdwt'
+  id: 'track-and-train' | 'raspberry-server' | 'portfolio' | 'wdawt'
+  category: ProjectCategory
   title: string
+  /** Nom court peint sur le conteneur, et sa peinture. */
+  label: string
+  paint: StageDomain
   description: string
   status: 'online' | 'building'
   caseStudy?: string
   website?: string
-  repository: string
+  repository?: string
 }
 
 export interface ProjectSection {

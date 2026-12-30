@@ -57,11 +57,11 @@ function publish() {
     <div class="harbor">
       <img :src="logo" alt="Logo de Watchtower, un phare" width="400" height="400" class="harbor__logo" />
       <div>
-        <p class="image corrugated paint-projet">sha256:{{ imageDigest(published, 5) }}</p>
+        <p class="container-face image paint-projet">sha256:{{ imageDigest(published, 5) }}</p>
         <p class="caption"><strong>Registre</strong><br />Dernière image publiée</p>
       </div>
       <div>
-        <p class="image corrugated paint-projet" :class="{ 'image--stopped': !isServerUp }">
+        <p class="container-face image paint-projet" :class="{ 'image--stopped': !isServerUp }">
           sha256:{{ imageDigest(deployed, 5) }}
         </p>
         <p class="caption">
@@ -90,15 +90,7 @@ function publish() {
 }
 
 .image {
-  display: flex;
-  align-items: center;
   height: 112px;
-  padding: 0 16px;
-  box-shadow: inset 0 0 0 3px rgb(4 20 32 / 0.28);
-  font-size: 1.12rem;
-  font-stretch: 122%;
-  font-weight: 800;
-  line-height: 1.08;
   overflow-wrap: anywhere;
   transition:
     opacity 0.3s,
@@ -138,13 +130,6 @@ function publish() {
 .steps .active {
   background: var(--primary);
   color: var(--primary-foreground);
-}
-
-@media (max-width: 1080px) {
-  .image {
-    padding: 0 10px;
-    font-size: 0.95rem;
-  }
 }
 
 @media (max-width: 820px) {

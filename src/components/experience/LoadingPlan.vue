@@ -31,7 +31,7 @@ const latestFirst = [...stages].sort((a, b) => b.to - a.to || b.from - a.from)
         <RouterLink
           :to="{ name: 'experience', params: { etape: stage.id } }"
           replace
-          class="container-face corrugated"
+          class="container-face"
           :class="[`paint-${stage.domain}`, { 'container-face--dimmed': !isHighlighted(stage) }]"
           :aria-current="stage.id === currentId ? 'true' : undefined"
         >
@@ -62,14 +62,6 @@ const latestFirst = [...stages].sort((a, b) => b.to - a.to || b.from - a.from)
 }
 
 .container-face {
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  box-shadow: inset 0 0 0 3px rgb(4 20 32 / 0.28);
-  font-size: 1.12rem;
-  font-stretch: 122%;
-  font-weight: 800;
-  line-height: 1.08;
   transition:
     transform 0.3s,
     opacity 0.3s,
@@ -120,7 +112,6 @@ const latestFirst = [...stages].sort((a, b) => b.to - a.to || b.from - a.from)
 
 @media (max-width: 1080px) {
   .container-face {
-    padding: 0 10px;
     font-size: 0.88rem;
     font-stretch: 100%;
   }

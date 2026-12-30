@@ -1,0 +1,11 @@
+# Aperçu local du site, avec la même image nginx qu'en production.
+#   docker compose up -d --build   construit et démarre : http://localhost:8080
+#   docker compose down            arrête et supprime le conteneur
+services:
+  portfolio:
+    build:
+      context: .
+      target: prod
+    image: portfolio:local
+    ports:
+      - '127.0.0.1:8080:80'
